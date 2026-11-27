@@ -26,6 +26,43 @@ main{max-width:1400px;width:100%;padding:30px clamp(20px,5vw,65px) 55px;margin:a
 @media(max-width:850px){aside{height:auto;min-height:0;overflow:visible}.nav{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0 0 7px}.nav button{width:auto;min-height:38px}.sidefoot{display:none}.layout{grid-template-columns:1fr}}
 @media(max-width:700px){.home-feature-strip{grid-template-columns:1fr;gap:20px;margin:42px 0;padding:24px}.feature-mini-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:450px){.feature-mini-grid{grid-template-columns:1fr}}
+
+/* Individual module identities — each workspace gets its own visual language */
+.page.tool{--module-accent:#c49a45;--module-glow:#c49a4518;--module-border:#574528}
+#ai{--module-accent:#c2a0ff;--module-glow:#9b70f51c;--module-border:#57447b}
+#focus{--module-accent:#83c9ff;--module-glow:#4daeff1c;--module-border:#315c78}
+#business{--module-accent:#f0c47a;--module-glow:#d99b401c;--module-border:#70542d}
+#learn{--module-accent:#8ed6b0;--module-glow:#55bf8b1c;--module-border:#32664b}
+#automation{--module-accent:#ffb27d;--module-glow:#ff8c501c;--module-border:#77452d}
+#command{--module-accent:#7de4df;--module-glow:#38c9c01c;--module-border:#286965}
+#tasks{--module-accent:#ff9b8f;--module-glow:#ed67551c;--module-border:#713c37}
+#calendar{--module-accent:#9db9ff;--module-glow:#648fff1c;--module-border:#3c5280}
+#habits{--module-accent:#b6dc85;--module-glow:#8ac64b1c;--module-border:#4d6732}
+#notifications{--module-accent:#d0a7ff;--module-glow:#a36cff1c;--module-border:#624281}
+#themes{--module-accent:#ff9fca;--module-glow:#ff72ae1c;--module-border:#75405a}
+#knowledge{--module-accent:#7edbd0;--module-glow:#4bc4b51c;--module-border:#2d6b64}
+#vault{--module-accent:#e8c27d;--module-glow:#d7a94a1c;--module-border:#71562e}
+#quicknotes{--module-accent:#f5d66f;--module-glow:#e8c34b1c;--module-border:#76622b}
+.page.tool{position:relative;isolation:isolate;max-width:980px;padding:24px 0 40px}
+.page.tool:before{content:"";position:absolute;z-index:-1;top:-26px;right:-35px;width:300px;height:230px;background:radial-gradient(ellipse,var(--module-glow),transparent 70%);pointer-events:none}
+.page.tool>.eyebrow{color:var(--module-accent);display:flex;align-items:center;gap:10px}
+.page.tool>.eyebrow:before{content:"";width:24px;height:2px;background:var(--module-accent);border-radius:2px}
+.page.tool h1{font-size:clamp(36px,5vw,50px);letter-spacing:-1.8px;font-weight:620;margin-bottom:12px}
+.page.tool>p{max-width:690px;font-size:14px;line-height:1.8}
+.page.tool .box{border-color:var(--module-border);background:linear-gradient(145deg,var(--module-glow),#11120f 58%);box-shadow:0 18px 55px #0003;padding:clamp(19px,3vw,30px);border-radius:17px}
+.page.tool .box label{color:var(--module-accent)}
+.page.tool .btn.primary{background:linear-gradient(120deg,var(--module-accent),#fff0c4);color:#17130c}
+.page.tool input:focus,.page.tool textarea:focus{border-color:var(--module-accent);box-shadow:0 0 0 3px var(--module-glow)}
+.page.tool .result{background:var(--module-glow);border:1px solid var(--module-border);color:#eee4d0}
+.page.tool .module-item{border-color:var(--module-border);background:linear-gradient(100deg,var(--module-glow),#0c0d0a)}
+.page.tool .module-item button{border-color:var(--module-border);color:var(--module-accent)}
+.voice-field{display:flex;align-items:stretch;gap:8px;width:100%}.voice-field>input,.voice-field>textarea{flex:1;min-width:0}.voice-btn{width:43px;min-width:43px;border:1px solid var(--module-border);border-radius:9px;background:var(--module-glow);color:var(--module-accent);cursor:pointer;font-size:17px;align-self:stretch;display:grid;place-items:center}.voice-btn:hover,.voice-btn.listening{background:var(--module-accent);color:#15120c}.voice-btn:disabled{opacity:.45;cursor:not-allowed}.voice-hint{font-size:10px;color:var(--muted);margin-top:6px}.voice-hint.active{color:var(--module-accent)}
+#focus .timer{font-size:clamp(58px,10vw,88px);letter-spacing:-4px;color:var(--module-accent);padding:25px 0}
+#calendar .box{background:linear-gradient(140deg,#15203a,#10131d)}
+#tasks .stat b,#habits .stat b{color:var(--module-accent)}
+#themes .module-list{display:flex;flex-wrap:wrap}
+#themes .module-list .btn{padding:14px 18px}
+@media(max-width:600px){.voice-btn{width:40px;min-width:40px}.page.tool{padding-top:12px}.page.tool:before{right:-90px;width:220px}}
 </style>
 </head>
 <body><div class="layout">
@@ -104,6 +141,25 @@ clearNotifications.onclick=()=>{notifications=[];writeStore('nove-notifications'
 function runNoveCommand(){const v=commandInput.value.trim().toLowerCase();const routes=[['task','tasks'],['calendar','calendar'],['habit','habits'],['notification','notifications'],['focus','focus'],['note','business'],['business','business'],['pricing','plans'],['plan','plans'],['ai','ai']];if(v.startsWith('open ')){const target=v.slice(5);const match=routes.find(([word])=>target.includes(word));if(match){go(match[1]);commandResult.textContent='Opening '+match[1]+'.';return}}if(v==='help'){commandResult.textContent='Commands: open tasks, open calendar, open habits, open notifications, open focus, open notes, open business, open pricing, open ai.';return}commandResult.textContent='I do not recognize that command yet. Type “help” to see available commands.'}
 runCommand.onclick=runNoveCommand;commandInput.onkeydown=e=>{if(e.key==='Enter')runNoveCommand()};
 
+/* Speech-to-text helper for text fields (Chrome browser support required) */
+(function addVoiceInput(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ document.querySelectorAll('.page.tool input:not([type="date"]):not([type="datetime-local"]):not([type="checkbox"]):not([type="time"]),.page.tool textarea').forEach(field=>{
+  if(field.dataset.voiceReady)return;field.dataset.voiceReady='1';
+  const wrap=document.createElement('div');wrap.className='voice-field';field.parentNode.insertBefore(wrap,field);wrap.appendChild(field);
+  const mic=document.createElement('button');mic.type='button';mic.className='voice-btn';mic.textContent='🎙';mic.title='Speak to enter text';mic.setAttribute('aria-label','Speak to enter text');wrap.appendChild(mic);
+  const hint=document.createElement('div');hint.className='voice-hint';hint.textContent=SpeechRecognition?'Tap the microphone to speak instead of typing.':'Voice typing is not supported in this browser.';wrap.insertAdjacentElement('afterend',hint);
+  if(!SpeechRecognition){mic.disabled=true;return}
+  mic.onclick=()=>{
+   const recognition=new SpeechRecognition();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;
+   mic.classList.add('listening');mic.textContent='●';hint.textContent='Listening… speak now';hint.classList.add('active');
+   recognition.onresult=e=>{const spoken=e.results[0][0].transcript;const start=field.selectionStart??field.value.length,end=field.selectionEnd??field.value.length;field.value=field.value.slice(0,start)+(field.value.trim()?' ':'')+spoken+field.value.slice(end);field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();hint.textContent='Added: “'+spoken+'”';};
+   recognition.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow microphone access in your browser.':'Could not hear that. Try again.'};
+   recognition.onend=()=>{mic.classList.remove('listening');mic.textContent='🎙';hint.classList.remove('active')};
+   try{recognition.start()}catch{hint.textContent='Microphone is busy. Try again in a moment.';mic.classList.remove('listening');mic.textContent='🎙'}
+  };
+ });
+})();
 /* Theme Engine, Knowledge Base, and local NOVE Vault */
 const themes={gold:['#080909','#121410','#3a3020','#c49a45','#f0d38b'],midnight:['#070b14','#111a2b','#263b5c','#6ca8ff','#c5dcff'],light:['#f4f1e9','#ffffff','#d8d1c2','#9a7130','#61471f']};
 function applyTheme(name){const t=themes[name]||themes.gold,root=document.documentElement;['--bg','--panel','--line','--gold','--light'].forEach((key,i)=>root.style.setProperty(key,t[i]));document.body.style.background=t[0];localStorage.setItem('nove-theme',name);themeStatus.textContent=(name==='gold'?'Classic Gold':name==='midnight'?'Midnight Blue':'Light Studio')+' theme selected.';document.querySelectorAll('[data-theme]').forEach(btn=>btn.classList.toggle('primary',btn.dataset.theme===name))}
