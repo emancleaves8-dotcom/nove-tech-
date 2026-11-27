@@ -180,12 +180,20 @@ main{max-width:1400px;width:100%;padding:30px clamp(20px,5vw,65px) 55px;margin:a
 #developer select,#creative select{width:100%;background:#090a08;color:var(--white);border:1px solid #39372f;border-radius:8px;padding:11px}
 @media(max-width:650px){.security-grid,.trust-grid,.integration-grid,.website-layout{grid-template-columns:1fr}.dev-hero,.creative-header,.connect-banner,.team-hero{align-items:flex-start}.dev-mark,.team-monogram,.creative-glyph,.connect-symbol{width:60px;height:60px;font-size:35px}.voice-console{align-items:flex-start;flex-direction:column}.cloud-hero{padding:25px 18px}}
 
+
+/* Keep the analytics destination visible near the top of the navigation */
+aside{overflow:hidden}
+.nav{max-height:calc(100vh - 118px);overflow-y:auto;overscroll-behavior:contain;padding:0 3px 18px 0;scrollbar-width:thin;scrollbar-color:#70572c #090a09}
+.nav button[data-page="insights"]{order:5;border-color:#80632f;background:linear-gradient(100deg,#c49a4528,#c49a4508);color:#f0d38b;font-weight:700;box-shadow:inset 3px 0 #d6ad5d}
+.nav button[data-page="insights"]:hover,.nav button[data-page="insights"].active{background:linear-gradient(100deg,#c49a4540,#c49a4510);border-color:#d0a34e}
+
 </style>
 </head>
 <body><div class="layout">
 <aside><div class="brand"><div class="logo">NT</div><div><strong>NOVE TECH</strong><small>TECHNOLOGY, REFINED</small></div></div><div class="label">WORKSPACE</div><nav class="nav">
 <button class="active" data-page="home">◈ &nbsp; Overview</button>
 <button data-page="universal">⌕ &nbsp; Universal Search</button><button data-page="marketplace">▦ &nbsp; Plugin Marketplace</button><button data-page="flow">⌘ &nbsp; NOVE FLOW</button><button data-page="myspace">◫ &nbsp; NOVE MYSPACE</button>
+<button data-page="insights">▥ &nbsp; NOVE INSIGHTS</button>
 <button data-page="developer">⌘ &nbsp; Developer Center</button>
 <button data-page="security">◈ &nbsp; Security Center</button>
 <button data-page="voice">◖ &nbsp; Voice Command</button>
@@ -196,7 +204,7 @@ main{max-width:1400px;width:100%;padding:30px clamp(20px,5vw,65px) 55px;margin:a
 <button data-page="trust">◇ &nbsp; Trust Center</button>
 <button data-page="team">♙ &nbsp; NOVE Team</button>
 <button data-page="offline">◉ &nbsp; Offline Center</button>
-<button data-page="cloud">☁ &nbsp; NOVE Cloud</button><button data-page="insights">▥ &nbsp; NOVE INSIGHTS</button><button data-page="pulse">◉ &nbsp; NOVE PULSE</button><button data-page="quicknotes">✎ &nbsp; Quick Notes</button><button data-page="ai">✧ &nbsp; AI Hub</button><button data-page="focus">◷ &nbsp; Focus Center</button><button data-page="business">▤ &nbsp; Business Tools</button><button data-page="learn">⌘ &nbsp; Learning</button><button data-page="automation">⟲ &nbsp; Automations</button><button data-page="command">⌘ &nbsp; NOVE Command</button><button data-page="tasks">☷ &nbsp; Task Manager</button><button data-page="calendar">▦ &nbsp; Calendar</button><button data-page="habits">✦ &nbsp; Habit Tracker</button><button data-page="notifications">◉ &nbsp; Notifications</button><button data-page="themes">◐ &nbsp; Theme Engine</button><button data-page="knowledge">▤ &nbsp; Knowledge Base</button><button data-page="vault">▣ &nbsp; NOVE Vault</button><button data-page="plans">◇ &nbsp; Plans & Pricing</button>
+<button data-page="cloud">☁ &nbsp; NOVE Cloud</button><button data-page="pulse">◉ &nbsp; NOVE PULSE</button><button data-page="quicknotes">✎ &nbsp; Quick Notes</button><button data-page="ai">✧ &nbsp; AI Hub</button><button data-page="focus">◷ &nbsp; Focus Center</button><button data-page="business">▤ &nbsp; Business Tools</button><button data-page="learn">⌘ &nbsp; Learning</button><button data-page="automation">⟲ &nbsp; Automations</button><button data-page="command">⌘ &nbsp; NOVE Command</button><button data-page="tasks">☷ &nbsp; Task Manager</button><button data-page="calendar">▦ &nbsp; Calendar</button><button data-page="habits">✦ &nbsp; Habit Tracker</button><button data-page="notifications">◉ &nbsp; Notifications</button><button data-page="themes">◐ &nbsp; Theme Engine</button><button data-page="knowledge">▤ &nbsp; Knowledge Base</button><button data-page="vault">▣ &nbsp; NOVE Vault</button><button data-page="plans">◇ &nbsp; Plans & Pricing</button>
 </nav><div class="sidefoot"><span class="dot"></span>Workspace ready</div></aside>
 <main><div class="top"><span>Workspace / <b id="crumb">Overview</b></span><span id="date"></span></div>
 <section class="page active" id="home"><div class="hero"><div><div class="eyebrow">WELCOME TO YOUR NEXT ERA</div><h1>Make room for<br><span>what's next.</span></h1><p>NOVE TECH brings your focus, ideas, and everyday tools into one clean workspace. Less noise. More momentum.</p></div><div class="seal">NT</div></div>
