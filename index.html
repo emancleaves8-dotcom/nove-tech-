@@ -188,6 +188,14 @@ aside{overflow:hidden}
 .nav button[data-page="insights"]:hover,.nav button[data-page="insights"].active{background:linear-gradient(100deg,#c49a4540,#c49a4510);border-color:#d0a34e}
 
 
+/* Ensure the account control remains visible in the desktop header */
+.top{align-items:center;min-height:44px;gap:16px}
+.top-right-tools{display:flex!important;align-items:center;justify-content:flex-end;gap:14px;flex-shrink:0;min-width:max-content}
+.account-menu-wrap{display:block!important;position:relative;z-index:1001;flex-shrink:0}
+#accountMenuTrigger{display:flex!important;visibility:visible!important;opacity:1!important;min-height:42px;cursor:pointer;pointer-events:auto}
+.account-dropdown{z-index:10000}
+@media(max-width:640px){.top{gap:8px}.top-right-tools{min-width:0}.account-trigger-label{display:inline;font-size:12px}}
+
 /* Top-right account menu */
 .top-right-tools{display:flex;align-items:center;gap:14px}
 .account-menu-wrap{position:relative}
