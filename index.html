@@ -254,6 +254,35 @@ aside{overflow:hidden}
 .setting-toggle input{accent-color:#c49a45;width:17px;height:17px}
 @media(max-width:760px){.profile-editor-layout{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}}
 
+
+/* NOVE INSIGHTS 2.0 — expanded analytics hierarchy */
+#insights .insights-hero{padding:28px 0 36px}
+#insights .insights-overline{font-weight:700}
+#insights .insights-mark{border-radius:50%;transform:none;box-shadow:0 0 0 8px #c49a450c,0 18px 40px #0008}
+#insights .insights-mark div{font-family:inherit;font-weight:750;letter-spacing:-3px}
+#insights .insights-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+#insights .insight-kpi-secondary{background:linear-gradient(145deg,#151713,#10110e);border-color:#2d342b}
+#insights .insight-kpi-secondary .kpi-top i{color:#a9c9ae}
+.insights-deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.comparison-list{display:grid;gap:0;margin-top:12px}
+.comparison-list>div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;padding:13px 0;border-bottom:1px solid #302d23}
+.comparison-list>div:last-child{border-bottom:0}
+.comparison-list span{font-size:11px;color:#aaa99f}
+.comparison-list b{font-size:17px;color:#ead8aa;font-variant-numeric:tabular-nums}
+.comparison-list small{grid-column:1/-1;color:#858477;font-size:9px}
+.insights-legend .habit-dot{background:#83b18e;margin-left:8px}
+.insights-weekly-chart{height:185px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:15px 4px 0;border-bottom:1px solid #393326;margin-top:10px}
+.insight-week{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;min-width:0}
+.insight-week-bars{height:calc(100% - 35px);width:100%;display:flex;align-items:end;justify-content:center;gap:5px}
+.insight-week-bars i{display:block;width:min(28%,20px);min-height:4px;border-radius:4px 4px 1px 1px}
+.insight-week-task{background:linear-gradient(180deg,#e3c77e,#98723b)}
+.insight-week-habit{background:linear-gradient(180deg,#a9c9ae,#52765d)}
+.insight-week small{font-size:9px;color:#9a927e}
+.insight-week b{font-size:9px;color:#d4c59f;font-weight:500}
+#insights .insights-footnote{padding:12px;border-left:2px solid #82632f;background:#c49a4508}
+@media(max-width:850px){#insights .insights-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.insights-deep-grid{grid-template-columns:1fr}}
+@media(max-width:570px){#insights .insights-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-kpi-secondary{padding:13px}}
+
 </style>
 </head>
 <body><div class="layout">
@@ -320,11 +349,16 @@ aside{overflow:hidden}
 <article class="insight-kpi"><div class="kpi-top"><span>COMPLETION RATE</span><i>◌</i></div><strong id="insightRate">0%</strong><small>Completed vs. tracked tasks</small><div class="kpi-line"><i id="insightRateBar"></i></div></article>
 <article class="insight-kpi"><div class="kpi-top"><span>HABITS TODAY</span><i>✦</i></div><strong id="insightHabits">0/0</strong><small id="insightHabitsMeta">Daily check-ins</small><div class="kpi-line"><i id="insightHabitsBar"></i></div></article>
 <article class="insight-kpi"><div class="kpi-top"><span>UPCOMING EVENTS</span><i>▦</i></div><strong id="insightEvents">0</strong><small>Saved future calendar events</small><div class="kpi-line"><i id="insightEventsBar"></i></div></article>
+<article class="insight-kpi insight-kpi-secondary"><div class="kpi-top"><span>TASKS ADDED</span><i>＋</i></div><strong id="insightCreated">0</strong><small>Created in selected period</small><div class="kpi-line"><i id="insightCreatedBar"></i></div></article>
+<article class="insight-kpi insight-kpi-secondary"><div class="kpi-top"><span>7-DAY COMPLETIONS</span><i>↗</i></div><strong id="insightWeekDone">0</strong><small>Tasks completed this week</small><div class="kpi-line"><i id="insightWeekBar"></i></div></article>
+<article class="insight-kpi insight-kpi-secondary"><div class="kpi-top"><span>HABIT CONSISTENCY</span><i>✧</i></div><strong id="insightConsistency">0%</strong><small>Check-ins across last 7 days</small><div class="kpi-line"><i id="insightConsistencyBar"></i></div></article>
+<article class="insight-kpi insight-kpi-secondary"><div class="kpi-top"><span>EVENTS · NEXT 7 DAYS</span><i>▦</i></div><strong id="insightWeekEvents">0</strong><small>Upcoming calendar commitments</small><div class="kpi-line"><i id="insightWeekEventsBar"></i></div></article>
 </div>
 <div class="insights-main-grid">
 <article class="insights-panel insights-chart-panel"><div class="insights-panel-head"><div><span class="insights-label">ACTIVITY OVER TIME</span><h2>Your momentum</h2><p>Tasks completed and habit check-ins by day.</p></div><span class="insights-legend"><i></i> Activity</span></div><div id="insightsChart" class="insights-chart" role="img" aria-label="Daily task and habit activity chart"></div><div class="insights-chart-foot"><span id="insightsChartStart">—</span><span>LOCAL ACTIVITY</span><span id="insightsChartEnd">TODAY</span></div></article>
 <article class="insights-panel insights-breakdown"><div class="insights-panel-head"><div><span class="insights-label">WORKSPACE SNAPSHOT</span><h2>At a glance</h2><p>Current saved workspace totals.</p></div><span class="insights-snapshot-icon">◈</span></div><div class="snapshot-row"><span>Open tasks</span><b id="snapshotOpen">0</b></div><div class="snapshot-row"><span>Saved tasks</span><b id="snapshotTasks">0</b></div><div class="snapshot-row"><span>Active habits</span><b id="snapshotHabits">0</b></div><div class="snapshot-row"><span>Saved notes & knowledge</span><b id="snapshotNotes">0</b></div><div class="snapshot-row"><span>Calendar events</span><b id="snapshotEvents">0</b></div></article>
 </div>
+<div class="insights-deep-grid"><article class="insights-panel"><div class="insights-panel-head"><div><span class="insights-label">PERFORMANCE / 01</span><h2>Period comparison</h2><p>Current reporting window versus the previous window of equal length.</p></div><span class="insights-snapshot-icon">⇄</span></div><div class="comparison-list"><div><span>Completed tasks</span><b id="insightCompareTasks">—</b><small id="insightCompareTasksMeta">Awaiting activity</small></div><div><span>Completion rate</span><b id="insightCompareRate">—</b><small id="insightCompareRateMeta">Awaiting activity</small></div><div><span>Tasks created</span><b id="insightCompareCreated">—</b><small id="insightCompareCreatedMeta">Awaiting activity</small></div></div></article><article class="insights-panel"><div class="insights-panel-head"><div><span class="insights-label">PERFORMANCE / 02</span><h2>Weekly activity</h2><p>Four rolling weeks of completed tasks and habit check-ins.</p></div><span class="insights-legend"><i></i> Tasks <i class="habit-dot"></i> Habits</span></div><div id="insightsWeeklyChart" class="insights-weekly-chart" role="img" aria-label="Weekly task and habit activity"></div></article></div>
 <div class="insights-bottom-grid"><article class="insights-panel"><div class="insights-panel-head"><div><span class="insights-label">SIGNAL / 01</span><h2>What is working</h2></div></div><div id="insightHighlights" class="insight-highlights" aria-live="polite">Your workspace insights will appear here.</div></article><article class="insights-panel"><div class="insights-panel-head"><div><span class="insights-label">SIGNAL / 02</span><h2>Next opportunities</h2></div></div><div id="insightNext" class="insight-highlights"></div></article></div>
 <div class="insights-footnote">LOCAL ANALYTICS · NOVE INSIGHTS reads workspace data stored in this browser. Older records without activity dates are included in lifetime totals but cannot be assigned to a historical chart.</div>
 </section>
@@ -514,6 +548,28 @@ function insightRows(){
 }
 function renderInsights(){
  const d=insightRows(),total=d.relevantTasks.length,done=d.relevantDone.length,rate=total?Math.round(done/total*100):0,habitRate=d.activeHabits?Math.round(d.habitDone/d.activeHabits*100):0;
+ const now=new Date(),dayMs=86400000,dayKey=x=>dateKey(x),days=d.range==='all'?30:Number(d.range),periodStart=new Date(now.getTime()-(days-1)*dayMs),previousStart=new Date(periodStart.getTime()-days*dayMs),previousEnd=new Date(periodStart.getTime()-dayMs);
+ const inSpan=(value,start,end)=>{if(!value)return false;const k=dayKey(value);return k>=dayKey(start)&&k<=dayKey(end)};
+ const createdCurrent=tasks.filter(t=>inSpan(t.createdAt,periodStart,now)).length;
+ const createdPrevious=tasks.filter(t=>inSpan(t.createdAt,previousStart,previousEnd)).length;
+ const donePrevious=tasks.filter(t=>t.done&&inSpan(t.completedAt,previousStart,previousEnd)).length;
+ const tasksPrevious=tasks.filter(t=>inSpan(t.createdAt,previousStart,previousEnd));
+ const previousRate=tasksPrevious.length?Math.round(donePrevious/tasksPrevious.length*100):0;
+ const weekStart=new Date(now.getTime()-6*dayMs);
+ const weekDone=tasks.filter(t=>t.done&&inSpan(t.completedAt,weekStart,now)).length;
+ const weekEvents=events.filter(e=>e.date>=d.today&&e.date<=dayKey(new Date(now.getTime()+6*dayMs))).length;
+ let habitOpportunities=0,habitChecks=0;
+ habits.forEach(h=>{for(let n=0;n<7;n++){const x=new Date(now.getTime()-n*dayMs),k=dayKey(x);habitOpportunities++;if(Array.isArray(h.history)&&h.history.includes(k))habitChecks++}});
+ const consistency=habitOpportunities?Math.round(habitChecks/habitOpportunities*100):0;
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ const bar=(id,value)=>{const el=document.getElementById(id);if(el)el.style.width=Math.max(0,Math.min(100,value))+'%'};
+ set('insightCreated',createdCurrent);set('insightWeekDone',weekDone);set('insightConsistency',consistency+'%');set('insightWeekEvents',weekEvents);
+ bar('insightCreatedBar',createdCurrent?Math.min(100,createdCurrent*10):0);bar('insightWeekBar',Math.min(100,weekDone*12));bar('insightConsistencyBar',consistency);bar('insightWeekEventsBar',Math.min(100,weekEvents*14));
+ const delta=(current,previous)=>previous===0?(current===0?'—':'NEW'):((current-previous)>0?'+':'')+Math.round((current-previous)/previous*100)+'%';
+ set('insightCompareTasks',done);set('insightCompareTasksMeta',delta(done,donePrevious)+' vs previous · '+donePrevious+' previous');
+ set('insightCompareRate',rate+'%');set('insightCompareRateMeta',delta(rate,previousRate)+' vs previous · '+previousRate+'% previous');
+ set('insightCompareCreated',createdCurrent);set('insightCompareCreatedMeta',delta(createdCurrent,createdPrevious)+' vs previous · '+createdPrevious+' previous');
+
  document.getElementById('insightCompleted').textContent=done;
  document.getElementById('insightCompletedMeta').textContent=d.range==='all'?'All saved completed tasks':'Completed in selected period';
  document.getElementById('insightRate').textContent=rate+'%';
@@ -533,13 +589,16 @@ function renderInsights(){
  insightsChart.innerHTML='';
  for(let i=0;i<chartDays;i++){const day=new Date(chartStart);day.setDate(chartStart.getDate()+i);const key=dateKey(day);const taskCount=tasks.filter(t=>t.done&&t.completedAt&&dateKey(t.completedAt)===key).length;const habitCount=habits.reduce((n,h)=>n+(Array.isArray(h.history)&&h.history.includes(key)?1:0),0);const col=document.createElement('div');col.className='insight-day';const wrap=document.createElement('div');wrap.className='insight-bar-wrap';const max=Math.max(1,...Array.from({length:chartDays},(_,j)=>{const x=new Date(chartStart);x.setDate(chartStart.getDate()+j);const k=dateKey(x);return tasks.filter(t=>t.done&&t.completedAt&&dateKey(t.completedAt)===k).length+habits.reduce((n,h)=>n+(Array.isArray(h.history)&&h.history.includes(k)?1:0),0)}));const a=document.createElement('i');a.className='insight-bar';a.dataset.value=taskCount;a.style.height=Math.max(3,taskCount/max*100)+'%';a.title=taskCount+' tasks completed';const b=document.createElement('i');b.className='insight-bar habit';b.dataset.value=habitCount;b.style.height=Math.max(3,habitCount/max*100)+'%';b.title=habitCount+' habit check-ins';wrap.append(a,b);const label=document.createElement('small');label.textContent=day.toLocaleDateString(undefined,{month:'short',day:'numeric'});col.append(wrap,label);insightsChart.append(col)}
  document.getElementById('insightsChartStart').textContent=chartStart.toLocaleDateString(undefined,{month:'short',day:'numeric'});document.getElementById('insightsChartEnd').textContent=d.today;
+ const weeklyHost=document.getElementById('insightsWeeklyChart');weeklyHost.innerHTML='';
+ for(let w=3;w>=0;w--){const end=new Date(now.getTime()-w*7*dayMs),start=new Date(end.getTime()-6*dayMs);const taskN=tasks.filter(t=>t.done&&inSpan(t.completedAt,start,end)).length;let habitN=0;habits.forEach(h=>(h.history||[]).forEach(k=>{if(k>=dayKey(start)&&k<=dayKey(end))habitN++}));const max=Math.max(1,taskN,habitN);const group=document.createElement('div');group.className='insight-week';const bars=document.createElement('div');bars.className='insight-week-bars';const tb=document.createElement('i');tb.className='insight-week-task';tb.style.height=Math.max(4,taskN/max*100)+'%';tb.title=taskN+' tasks';const hb=document.createElement('i');hb.className='insight-week-habit';hb.style.height=Math.max(4,habitN/max*100)+'%';hb.title=habitN+' habit check-ins';bars.append(tb,hb);const lab=document.createElement('small');lab.textContent='W'+(4-w);const count=document.createElement('b');count.textContent=taskN+' / '+habitN;group.append(bars,lab,count);weeklyHost.append(group)}
+
  const highlights=[];if(done)highlights.push(['✦','You completed '+done+' task'+(done===1?'':'s')+' in this view.']);else highlights.push(['◈','Your next completed task will start building your activity history.']);if(d.habitDone)highlights.push(['✓',d.habitDone+' of '+d.activeHabits+' habits checked off today.']);else highlights.push(['◎','A small habit check-in can start today’s momentum.']);if(d.relevantEvents.length)highlights.push(['▦',d.relevantEvents.length+' upcoming calendar event'+(d.relevantEvents.length===1?'':'s')+' saved.']);
  const next=[];const open=tasks.filter(t=>!t.done);if(open.length)next.push(['→','Open tasks','You have '+open.length+' task'+(open.length===1?'':'s')+' still open.']);if(d.activeHabits>d.habitDone)next.push(['✧','Daily habits',(d.activeHabits-d.habitDone)+' habit check-in'+(d.activeHabits-d.habitDone===1?'':'s')+' left today.']);if(!d.relevantEvents.length)next.push(['＋','Plan ahead','Add an upcoming event to your NOVE Calendar.']);
  const fill=(id,items,empty)=>{const host=document.getElementById(id);host.innerHTML='';if(!items.length){const p=document.createElement('div');p.className='insight-highlight';p.textContent=empty;host.append(p);return}items.forEach(([icon,title,detail])=>{const row=document.createElement('div');row.className='insight-highlight';const mark=document.createElement('i');mark.textContent=icon;const body=document.createElement('div');if(detail){const strong=document.createElement('strong');strong.textContent=title;body.append(strong,document.createTextNode(detail))}else body.textContent=title;row.append(mark,body);host.append(row)})};
  fill('insightHighlights',highlights,'Your workspace activity will appear here.');fill('insightNext',next,'You are all caught up. Nice work.');
 }
 function exportInsights(){
- const rows=[['Metric','Value'],['Report window',insightsRange.options[insightsRange.selectedIndex].text],['Tasks completed',document.getElementById('insightCompleted').textContent],['Completion rate',document.getElementById('insightRate').textContent],['Habits completed today',document.getElementById('insightHabits').textContent],['Upcoming events',document.getElementById('insightEvents').textContent],['Open tasks',tasks.filter(t=>!t.done).length],['Total tasks',tasks.length],['Active habits',habits.length],['Calendar events',events.length],['Knowledge entries',kbEntries.length],['Vault entries',vaultEntries.length]];
+ const rows=[['Metric','Value'],['Report window',insightsRange.options[insightsRange.selectedIndex].text],['Tasks completed',document.getElementById('insightCompleted').textContent],['Completion rate',document.getElementById('insightRate').textContent],['Habits completed today',document.getElementById('insightHabits').textContent],['Upcoming events',document.getElementById('insightEvents').textContent],['Open tasks',tasks.filter(t=>!t.done).length],['Total tasks',tasks.length],['Active habits',habits.length],['Calendar events',events.length],['Tasks created in period',document.getElementById('insightCreated').textContent],['Tasks completed in last 7 days',document.getElementById('insightWeekDone').textContent],['Habit consistency (7 days)',document.getElementById('insightConsistency').textContent],['Events next 7 days',document.getElementById('insightWeekEvents').textContent],['Previous period tasks completed',document.getElementById('insightCompareTasksMeta').textContent],['Knowledge entries',kbEntries.length],['Vault entries',vaultEntries.length]];
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='nove-insights-report.csv';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);notify('NOVE INSIGHTS report exported.');
 }
 insightsRange.onchange=renderInsights;document.getElementById('insightsRefresh').onclick=()=>{renderInsights();notify('NOVE INSIGHTS refreshed from your saved workspace data.')};document.getElementById('insightsExport').onclick=exportInsights;renderInsights();
